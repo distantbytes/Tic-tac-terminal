@@ -25,6 +25,9 @@ abstract class Game (size: Int, k: Int) {
             print("$symbol ($operation)  |  ")
         }
         println()
+        // if (board.size == 3) {
+//             println("  7   8   9\n  4   5   6\n  1   2   3\n")
+//         }
     }
     open fun gameloop(): Piece? {
         println(board)

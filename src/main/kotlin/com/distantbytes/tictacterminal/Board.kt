@@ -32,6 +32,11 @@ abstract class Board (
     override fun toString(): String {
         var string = ""
         if (size <= 3) {
+            if (size == 3 && array.all{it.all{it.piece == Piece.BLANK}}) {
+                string += "\n"
+                for ((i, n) in arrayOf(7,8,9,4,5,6,1,2,3).withIndex()) if ((i + 1) % 3 != 0) string += "[ $n ]" else string += "[ $n ]\n"
+                return string
+            }
             for (eachRow in array) {
                 string += "\n"
                 for (eachSquare in eachRow) {

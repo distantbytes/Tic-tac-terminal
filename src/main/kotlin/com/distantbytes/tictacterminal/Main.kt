@@ -27,7 +27,7 @@ fun chooseGame(): Game {
         arrayOf("3", getBundleString("game.simpleGomoku"), "13-13-5"),
         arrayOf("+", getBundleString("game.custom"), "...")
     )) {
-        print(textToPrint[0] + " |\t")
+        print("| " + textToPrint[0] + " |\t")
         print(textToPrint[1] + "\t\t")
         print(textToPrint[2] + "\n")
     }
