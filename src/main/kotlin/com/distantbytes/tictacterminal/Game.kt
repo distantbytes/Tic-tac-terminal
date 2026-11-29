@@ -68,5 +68,4 @@ abstract class Game (size: Int, k: Int) {
     open fun pointOutMove(piece: Piece, move: Move) {
         println(MessageFormat.format(getBundleString("hint.playedOn"), piece, getIndexAlphabet((move.cI + 1).toByte())!!, (move.rI + 1)) + "\n")
     }
-
 }

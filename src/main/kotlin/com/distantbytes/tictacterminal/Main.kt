@@ -17,7 +17,11 @@ fun main(args: Array<String>) {
 }
 
 fun noArgs() {
-    chooseGame().letsGo()
+    while (true) {
+        chooseGame().letsGo()
+        Thread.sleep(200)
+        if (askWhetherToPlayAgain()) continue else break
+    }
 }
 fun chooseGame(): Game {
     println(getBundleString("game.chooseBoard") + " [1, 2, 3]")
@@ -83,3 +87,13 @@ fun parseCustomGame(): Game {
         }
     }
 }*/
+private fun askWhetherToPlayAgain(): Boolean {
+    print(getBundleString("prompt.playAgain") + " \t[Y/n]:\t")
+    return try {
+        when ((readlnOrNull()?.get(0)?.lowercaseChar())) {
+            'y' -> true
+            'n' -> false
+            else -> true
+        }
+    } catch (x: Exception) { true }
+}
