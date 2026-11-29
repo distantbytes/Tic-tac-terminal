@@ -4,7 +4,7 @@ class MnkGame (size: Int = 15, k: Int = 5) : Game(size, k) {
     override val board = MnkBoard(size, k)
     /* override val players = setOf(
         CurrentPlayer(),
-        MnkBot(board, MnkBot.complexStrategies)
+        MnkBot(board, MnkBot.complexAlgorithms)
     ) */
     override val players: Set<Player>
     val difficulty: Difficulty
@@ -16,20 +16,20 @@ class MnkGame (size: Int = 15, k: Int = 5) : Game(size, k) {
             when (difficulty) {
                 Difficulty.HARD -> MnkBot(
                     board,
-                    MnkBot.complexStrategies.mapValues{ it.value * it.value },
+                    MnkBot.complexAlgorithms.mapValues{ it.value * it.value },
                     10
                 )
                 Difficulty.MEDIUM -> MnkBot(
                     board,
                     run{
                         val algorithms = mutableMapOf<(Array<Square>, Piece, Int) -> List<Square>, Int>()
-                        for ((eachAlgorithm, weight) in MnkBot.complexStrategies) { algorithms.put({ seq, target, k -> eachAlgorithm(seq, target, k).shuffled().take(1) }, weight * weight) }
+                        for ((eachAlgorithm, weight) in MnkBot.complexAlgorithms) { algorithms.put({ seq, target, k -> eachAlgorithm(seq, target, k).shuffled().take(1) }, weight * weight) }
                         algorithms
                     }
                 )
                 Difficulty.EASY -> MnkBot(
                     board,
-                    MnkBot.complexStrategies.filterValues{ it > 2 },
+                    MnkBot.complexAlgorithms.filterValues{ it > 2 },
                     0
                 )
             } as Player

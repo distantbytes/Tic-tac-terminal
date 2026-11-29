@@ -4,7 +4,7 @@ import kotlin.random.Random
 
 class MnkBot(
     private val board: Board,
-    private val strategies: Map<(seq: Array<Square>, target: Piece, k: Int) -> List<Square>, Int> = simpleStrategies,
+    private val algorithms: Map<(seq: Array<Square>, target: Piece, k: Int) -> List<Square>, Int> = simpleAlgorithms,
     private val playerWeightBonus: Int = 1
 ) : Player(Piece.O) {
     override fun takeMove(): Step {
@@ -14,23 +14,23 @@ class MnkBot(
         /*for (eachDir in extracted) {
             for (eachLined in eachDir) {
                 print(".")
-                for ((strategy, weight) in strategies) {
-                    strategy.invoke(eachLined, Piece.X, board.k)
+                for ((algorithm, weight) in algorithms) {
+                    algorithm.invoke(eachLined, Piece.X, board.k)
                         ?.let { candidates.put(it, weight + 1) }
-                    strategy.invoke(eachLined, piece, board.k)
+                    algorithm.invoke(eachLined, piece, board.k)
                         ?.let { candidates.put(it, weight) }
                 }
             }
         }*/
-        for ((strategy, weight) in strategies) {
+        for ((algorithm, weight) in algorithms) {
             for (eachDir in extracted) {
                 for (eachLined in eachDir) {
-                    strategy.invoke(eachLined, Piece.X, board.k)
+                    algorithm.invoke(eachLined, Piece.X, board.k)
                         .let {
                             for (eachSquare in it)
                             candidates.put(eachSquare, (candidates[eachSquare] ?: 0) + weight + playerWeightBonus) 
                         }
-                    strategy.invoke(eachLined, piece, board.k)
+                    algorithm.invoke(eachLined, piece, board.k)
                         .let {
                             for (eachSquare in it)
                             candidates.put(eachSquare, (candidates[eachSquare] ?: 0) + weight) 
@@ -58,7 +58,7 @@ class MnkBot(
 
     companion object {
 
-        val simpleStrategies = mapOf(
+        val simpleAlgorithms = mapOf(
 
             fun(seq: Array<Square>, target: Piece, _: Int): List<Square> {
                 var countLeft = 0
@@ -79,7 +79,7 @@ class MnkBot(
 
         )
 
-        val complexStrategies = mapOf(
+        val complexAlgorithms = mapOf(
 
             fun(array: Array<Square>, target: Piece, k: Int): List<Square>{  //straight three
                 require(target != Piece.BLANK)
