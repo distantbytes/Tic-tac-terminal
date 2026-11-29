@@ -2,7 +2,11 @@ package com.distantbytes.tictacterminal
 
 import kotlin.random.Random
 
-class MnkBot(private val board: Board, private val strategies: Map<(seq: Array<Square>, target: Piece, k: Int) -> List<Square>, Int> = simpleStrategies) : Player(Piece.O) {
+class MnkBot(
+    private val board: Board,
+    private val strategies: Map<(seq: Array<Square>, target: Piece, k: Int) -> List<Square>, Int> = simpleStrategies,
+    private val playerWeightBonus: Int = 1
+) : Player(Piece.O) {
     override fun takeMove(): Step {
         val extracted = board.extractArray()
         val candidates: MutableMap<Square, Int> = mutableMapOf()
@@ -24,7 +28,7 @@ class MnkBot(private val board: Board, private val strategies: Map<(seq: Array<S
                     strategy.invoke(eachLined, Piece.X, board.k)
                         .let {
                             for (eachSquare in it)
-                            candidates.put(eachSquare, (candidates[eachSquare] ?: 0) + weight + 1) 
+                            candidates.put(eachSquare, (candidates[eachSquare] ?: 0) + weight + playerWeightBonus) 
                         }
                     strategy.invoke(eachLined, piece, board.k)
                         .let {
@@ -105,7 +109,7 @@ class MnkBot(private val board: Board, private val strategies: Map<(seq: Array<S
                 } else {
                     emptyList()
                 }
-            } to 25,
+            } to 5,
 
             fun(array: Array<Square>, target: Piece, k: Int): List<Square>{  //four
                 require(target != Piece.BLANK)
@@ -133,7 +137,7 @@ class MnkBot(private val board: Board, private val strategies: Map<(seq: Array<S
                 return seq.takeIf { it.size == k }
                     ?.let { listOfNotNull(it.singleOrNull { s -> s.piece == Piece.BLANK }) }
                     .orEmpty()
-            } to 16,
+            } to 5,
 
             fun(array: Array<Square>, target: Piece, k: Int): List<Square>{  //live three
                 require(target != Piece.BLANK)
@@ -161,7 +165,7 @@ class MnkBot(private val board: Board, private val strategies: Map<(seq: Array<S
                     else if (seq.size == k) seq.removeAt(0)
                 }*/
                 return emptyList()
-            } to 9,
+            } to 4,
 
             fun(array: Array<Square>, target: Piece, k: Int): List<Square>{  //live two
                 require(target != Piece.BLANK)
@@ -178,7 +182,7 @@ class MnkBot(private val board: Board, private val strategies: Map<(seq: Array<S
                     else if (seq.size == k - 1) seq.removeAt(0)
                 }
                 return emptyList()
-            } to 4,
+            } to 2,
 
             fun(array: Array<Square>, mTarget: Piece, _:Int): List<Square>{
                 require(mTarget != Piece.BLANK)
