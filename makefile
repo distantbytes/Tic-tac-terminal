@@ -20,7 +20,7 @@ all: $(JAR_PATH)
 
 $(JAR_PATH): $(KT_FILES) $(RES_FILES)
 	@mkdir -p $(BUILD_DIR)
-	$(KOTLINC) $(KT_FILES) -include-runtime -d $@
+	$(KOTLINC) $(KT_FILES) -include-runtime -Xjdk-release=11 -d $@
 	$(JAR) ufe $@ $(MAIN_CLASS)
 	@if [ -d "$(RES_DIR)" ]; then \
 		cd $(RES_DIR) && $(JAR) uf $(CURDIR)/$@ .; \
