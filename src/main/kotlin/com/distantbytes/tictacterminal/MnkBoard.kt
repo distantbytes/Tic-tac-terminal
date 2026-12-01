@@ -24,12 +24,13 @@ class MnkBoard(
     override fun attemptTakeback(): Boolean {
         if (history.size <= 2) return false
         takeback(history.removeLastOrNull()!!)
+        takeback(history.removeLastOrNull()!!)
         return true
     }
     private fun takeback(record: Pair<Piece, Move>) {
         getSquare(record.second).let {
-            if (it.piece != record.first)
-                array[it.coords.rI][it.coords.cI] = Square(it.coords)
+            if (it.piece != record.first) throw IllegalArgumentException()
+            else array[it.coords.rI][it.coords.cI] = Square(it.coords)
         }
     }
 
