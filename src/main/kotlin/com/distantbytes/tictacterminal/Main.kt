@@ -4,16 +4,28 @@ import java.text.MessageFormat
 import java.io.FileDescriptor
 import java.io.FileOutputStream
 import java.io.PrintStream
+import java.util.Locale
 
 fun main(args: Array<String>) {
     System.setOut(PrintStream(FileOutputStream(FileDescriptor.out), true, "UTF-8"))
-    if (args.isEmpty()) noArgs()
-    else when (args[0]) {
+    val arguments = args.toMutableList()
+    locale = arguments.firstOrNull {
+        it.startsWith("lang=", ignoreCase = true) || it.startsWith("--lang=", ignoreCase = true)
+    }?.let{
+        when {
+            it.contains("zh", ignoreCase = true) -> Locale.forLanguageTag("zh")
+            it.contains("en", ignoreCase = true) -> Locale.forLanguageTag("en")
+            else -> Locale.getDefault()
+        }
+    } ?: Locale.getDefault()
+    arguments.removeAll { it.contains("lang=", ignoreCase = true) }
+    if (arguments.isNotEmpty()) when (arguments[0]) {
         "1" -> TicTacToeGame(3)
         "2" -> MnkGame(15, 5)
         "3" -> MnkGame(13, 5)
         else -> throw IllegalArgumentException("Unknown program argument")
     }.letsGo()
+    else noArgs()
 }
 
 fun noArgs() {

@@ -4,10 +4,13 @@ import java.util.Locale
 import java.util.ResourceBundle
 import kotlin.random.Random
 
+lateinit var locale: Locale
+
 fun getBundleString(key: String): String = ResourceBundle
     .getBundle(
         "tictacterminal",
-        Locale.getDefault()
+        //Locale.getDefault()
+        locale
     )!!
     .getString(key)
 
